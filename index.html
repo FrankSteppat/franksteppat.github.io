@@ -306,6 +306,8 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
 .nav-liste{align-items:center}
 .mast-mitte .intro{text-wrap:balance}
 .medium-profil{background:var(--white);color:var(--navy);border-color:var(--white)}
+/* Medium-Button: Pfeil bleibt bei sehr schmalen Handys (unter 390 px) in der Zeile */
+@media (max-width:389px){.medium-profil{gap:6px;padding-left:10px;padding-right:10px;font-size:1rem}}
 @media (max-width:699px){
   .hauptnav.marke-sichtbar .nav-marke{display:none}
   .hauptnav .wrap{padding-left:16px;padding-right:16px}
@@ -329,12 +331,28 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
   .werkzeuge{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px}
   .suche{max-width:none}
 }
+
+/* WZ-HEADER:START Wasserzeichen feine Linien */
+.masthead{position:relative;overflow:hidden;isolation:isolate}
+.masthead > .wrap,.masthead > .kennzahlen{position:relative;z-index:1}
+.wz-linien{position:absolute;z-index:0;pointer-events:none;color:#BFD3EE;left:0;right:0;top:50%;height:300px;transform:translateY(-55%);opacity:.6;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 22%,transparent 37%,transparent 63%,#000 78%,#000);mask-image:linear-gradient(90deg,#000 0,#000 22%,transparent 37%,transparent 63%,#000 78%,#000)}
+.wz-linien svg{display:block;width:100%;height:100%}
+@media (max-width:1199px){
+.wz-linien{left:-40px;right:-40px;top:0;height:46px;transform:none;opacity:.4;-webkit-mask-image:none;mask-image:none}
+.mast-mitte{padding-top:52px}
+}
+@media (min-width:700px) and (max-width:1199px){.wz-linien{height:54px;opacity:.45}.mast-mitte{padding-top:64px}}
+/* WZ-HEADER:ENDE */
 </style>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 
 <header class="masthead">
+<!-- WZ-HEADER:START Wasserzeichen feine Linien -->
+<div class="wz-linien" aria-hidden="true"><svg viewBox="0 0 1600 150" preserveAspectRatio="xMidYMid slice" focusable="false"><path fill="none" stroke="currentColor" stroke-width=".7"/></svg></div>
+<script>(function(){var p=document.querySelector('.wz-linien path');if(!p)return;var W=1600,H=150,n=38,d='',s,i,x,ph,e,y;for(s=1;s>=-1;s-=2)for(i=0;i<n;i++){ph=i*2*Math.PI/n;for(x=0;x<=W;x+=4){e=.5+.5*Math.cos(4*Math.PI*x/W);y=H/2+s*H*.3*Math.sin(2*Math.PI*x/260+ph)*(.55+.45*e)+H*.1*Math.sin(2*Math.PI*x/97+ph*2);d+=(x?'L':'M')+x+','+y.toFixed(1)}}p.setAttribute('d',d)})();</script>
+<!-- WZ-HEADER:ENDE -->
   <div class="wrap mast-mitte">
     <p class="role">Freier Journalist</p>
     <h1>Frank Steppat</h1>
