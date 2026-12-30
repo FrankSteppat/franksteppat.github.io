@@ -1,0 +1,63 @@
+﻿Bereich;Merkmal;Zeitraum oder Stand;Wert;Norm oder Stimmen;Quelle
+Bundesrat;Baden-Württemberg;18.12.2026;Ja;6;17
+Bundesrat;Bayern;18.12.2026;Nein;6;17
+Bundesrat;Berlin;18.12.2026;Ja;4;17
+Bundesrat;Brandenburg;18.12.2026;Ja;4;17
+Bundesrat;Bremen;18.12.2026;Ja;3;17
+Bundesrat;Hamburg;18.12.2026;Ja;3;17
+Bundesrat;Hessen;18.12.2026;Enthaltung;5;17
+Bundesrat;Mecklenburg-Vorpommern;18.12.2026;Ja;3;17
+Bundesrat;Niedersachsen;18.12.2026;Ja;6;17
+Bundesrat;Nordrhein-Westfalen;18.12.2026;Ja;6;17
+Bundesrat;Rheinland-Pfalz;18.12.2026;Ja;4;17
+Bundesrat;Saarland;18.12.2026;Ja;3;17
+Bundesrat;Sachsen;18.12.2026;Enthaltung;4;17
+Bundesrat;Sachsen-Anhalt;18.12.2026;Nein;4;17
+Bundesrat;Schleswig-Holstein;18.12.2026;Ja;4;17
+Bundesrat;Thüringen;18.12.2026;Ja;4;17
+Bundesrat Summe;Ja, 12 Länder;18.12.2026;Ja;50;17, 19
+Bundesrat Summe;Nein, 2 Länder;18.12.2026;Nein;10;17, 19
+Bundesrat Summe;Enthaltung, 2 Länder;18.12.2026;Enthaltung;9;17, 19
+Landtag;Baden-Württemberg;geltendes Recht;"Nachfolge möglich; Bewerber der verbotenen Partei bleiben unberücksichtigt; sonst Sitz unbesetzt";§ 49 LWG;20
+Landtag;Bayern;geltendes Recht;"Sitze bleiben unbesetzt; gesetzliche Mitgliederzahl sinkt; Ausnahme bei Wahlvorschlag einer nicht verbotenen Partei";Art. 59 LWG;21
+Landtag;Berlin;geltendes Recht;"Wahlkreis: Wiederholungswahl; Listensitze bleiben unbesetzt; Ausnahme bei Wahlvorschlag einer nicht verbotenen Partei";§ 6a WahlG;22
+Landtag;Brandenburg;geltendes Recht;"Wahlkreis: Wiederholungswahl; Listensitze der verbotenen Partei bleiben unbesetzt";§ 45 BbgLWahlG;23
+Landtag;Bremen;geltendes Recht;"Sitze bleiben unbesetzt; gesetzliche Mitgliederzahl sinkt; Ausnahme bei Wahlvorschlag einer nicht verbotenen Partei";§ 35 BremWahlG;24
+Landtag;Hamburg;geltendes Recht;"Sitze werden unter den verbliebenen Parteien neu verteilt; Stimmen der verbotenen Partei zählen nicht";§ 12 BüWG;25
+Landtag;Hessen;geltendes Recht;"Wahlkreis: Ersatzwahl; Listensitze bleiben unbesetzt; bei mehr als drei Listenmandaten Neufeststellung";§ 41 LWG;26
+Landtag;Mecklenburg-Vorpommern;geltendes Recht;"Wahlkreis: Neuwahl; Listensitze bleiben unbesetzt; bei mehr als drei Listenmandaten Neufeststellung";§ 47 LKWG;27
+Landtag;Niedersachsen;geltendes Recht;"Wahlkreis: Bewerber mit den nächstmeisten Erststimmen, sonst Ersatzwahl; Listensitz der verbotenen Partei bleibt unbesetzt; bei mehr als vier Listenmandaten Neuverrechnung";§§ 8, 37, 38, 42 NLWG;28, 29, 30, 31
+Landtag;Nordrhein-Westfalen;geltendes Recht;"Wahlkreis: Wiederholungswahl; Listensitze bleiben unbesetzt und die gesetzliche Mitgliederzahl sinkt; Ausnahme bei Liste einer nicht verbotenen Partei";§ 38 LWahlG;32
+Landtag;Rheinland-Pfalz;geltendes Recht;"Sitze bleiben unbesetzt, wenn Ersatzpersonen sie nicht besetzen können; gesetzliche Zahl sinkt";§ 60 LWahlG;33
+Landtag;Saarland;geltendes Recht;Frei gewordene Sitze werden auf die anderen Parteien und Wählergruppen verteilt;§ 41 Abs. 1 Nr. 5 und Abs. 3, § 43 Abs. 2 LWG;34
+Landtag;Sachsen;geltendes Recht;"Wahlkreis: Wiederholungswahl; Listensitze der verbotenen Partei bleiben unbesetzt";§ 45 Abs. 4 SächsWahlG;35
+Landtag;Sachsen-Anhalt;geltendes Recht;"Wahlkreis: Bewerber mit den nächstmeisten Erststimmen, sonst Ersatzwahl; Listensitz der verbotenen Partei bleibt unbesetzt; bei mehr als drei Listenmandaten Neuverrechnung";§§ 7, 39, 40, 44 LWG;36
+Landtag;Schleswig-Holstein;geltendes Recht;"Sitze bleiben unbesetzt; gesetzliche Mitgliederzahl sinkt; Ausnahme bei Wahlvorschlag einer nicht verbotenen Partei";§ 52 LWahlG;37
+Landtag;Thüringen;geltendes Recht;"Wahlkreis: Wiederholungswahl; Listensitze der verbotenen Partei bleiben unbesetzt";§ 46 Abs. 1 Nr. 4 und Abs. 4 ThürLWG;38
+Kommune;Baden-Württemberg;geltendes Recht;"Sitze der auf dem Wahlvorschlag der verbotenen Partei Gewählten bleiben unbesetzt; wer nur wegen Mitgliedschaft ausscheidet, wird durch die nächste Ersatzperson ersetzt";§ 31a GemO, § 25a LKrO;39, 40
+Kommune;Bayern;geltendes Recht;"Ehrenamtliche Gemeinderatsmitglieder und Kreisräte verlieren das Amt; Sitze bleiben unbesetzt; gesetzliche Mitgliederzahl sinkt";Art. 49 GLKrWG;41
+Kommune;Berlin;geltendes Recht;"Bezirksverordnete verlieren den Sitz; Sitze bleiben unbesetzt; gesetzliche Mitgliederzahl sinkt";§ 6a Abs. 3 WahlG;22
+Kommune;Brandenburg;geltendes Recht;"Sitze bleiben unbesetzt; gesetzliche Mitgliederzahl sinkt";§ 62 BbgKWahlG;42
+Kommune;Bremen;geltendes Recht;"§ 35 gilt für die Stadtbürgerschaft; für Bremerhaven entsprechend; für die Beiräte gelten die Bestimmungen des Bremischen Wahlgesetzes nach § 22 Abs. 2 des Ortsgesetzes über Beiräte und Ortsämter entsprechend";"§ 35, § 42, §§ 48 und 49 BremWahlG; § 22 Abs. 2 Beiräteortsgesetz";24, 57
+Kommune;Hamburg;geltendes Recht;"Sitze der Bezirksversammlung werden neu verteilt; Stimmen der verbotenen Partei zählen nicht";§ 12 BezVWG;43
+Kommune;Hessen;geltendes Recht;"Sitze bleiben leer; bei mehr als drei Vertretern Neufeststellung";§ 35 KWG;44
+Kommune;Mecklenburg-Vorpommern;geltendes Recht;"Mitglieder kommunaler Vertretungen verlieren den Sitz; Listennachfolger verlieren die Anwartschaft; die Folge für den frei gewordenen kommunalen Sitz ist in § 47 Abs. 2 nicht gesondert geregelt";§ 47 Abs. 1, § 65 Abs. 1 Nr. 5 LKWG;27, 45
+Kommune;Niedersachsen;geltendes Recht;"Verlust bei Wahl auf dem Vorschlag der Partei oder bei Mitgliedschaft zur Verkündung; Ersatzpersonen der verbotenen Partei und Mitglieder zur Verkündung sind vom Nachrücken ausgeschlossen";§ 52 Abs. 3 NKomVG, § 44 Abs. 3 NKWG;46, 47
+Kommune;Nordrhein-Westfalen;geltendes Recht;"Sitze bleiben unbesetzt; gesetzliche Mitgliederzahl sinkt; Ausnahme bei Wahlvorschlag einer nicht verbotenen Partei oder Wählergruppe";§ 46 KWahlG;48
+Kommune;Rheinland-Pfalz;geltendes Recht;"Sitze bleiben unbesetzt, wenn Ersatzpersonen sie nicht besetzen können; gesetzliche Zahl sinkt";§ 46 KWG;49
+Kommune;Saarland;geltendes Recht;"Sitze bleiben unbesetzt, wenn Ersatzleute sie nicht besetzen können; gesetzliche Mitgliederzahl sinkt";§ 50 KWG;50
+Kommune;Sachsen;geltendes Recht;"Sitze bleiben unbesetzt, soweit auch Ersatzpersonen betroffen sind; keine Neuverteilung; Ergänzungswahl, wenn weniger als zwei Drittel der Mitgliederzahl übrig sind";§ 34 Abs. 3 bis 7 SächsGemO, § 30 Abs. 3 bis 7 SächsLKrO;51, 52
+Kommune;Sachsen-Anhalt;geltendes Recht;"Mandatsverlust bei Mitgliedschaft zwischen Antrag und Verkündung oder bei Wahl auf dem Vorschlag der Partei; Nachrücken ausgeschlossen für Bewerber der verbotenen Partei und Mitglieder zur Verkündung";§ 42 Abs. 1 Nr. 7 KVG LSA, § 47 Abs. 2 KWG LSA;53, 54
+Kommune;Schleswig-Holstein;geltendes Recht;"Unmittelbare Vertreter: Nachwahl im Wahlkreis; Listensitze bleiben leer, außer bei Liste einer nicht verbotenen Partei";§ 45 GKWG;55
+Kommune;Thüringen;geltendes Recht;"Sitze bleiben unbesetzt; gesetzliche Mitgliederzahl sinkt; Ausnahme bei Mehrheitswahl oder Wahlvorschlag einer nicht betroffenen Partei oder Wählergruppe";§ 30 Abs. 4, 8 und 9 ThürKWG;56
+Zeitleiste;SRP-Verbot;23.10.1952;"Urteil 1 BvB 1/51; Mandate erlöschen mit der Verkündung";;12
+Zeitleiste;KPD-Verbot;17.08.1956;"Urteil 1 BvB 2/51; KPD für verfassungswidrig erklärt und aufgelöst";;58
+Zeitleiste;NPD-Verbotsverfahren;18.03.2003;"Beschluss 2 BvB 1/01; Verfahren eingestellt";;59
+Zeitleiste;NPD-Verbotsverfahren;04.12.2013;Einreichung der Antragsschrift des Bundesrats vom 1. Dezember 2013;;13, 60
+Zeitleiste;NPD-Verbotsverfahren;17.01.2017;"Urteil 2 BvB 1/13; Anträge zurückgewiesen";;13
+Zeitleiste;Finanzierungsausschluss;17.07.2019;Antragsschrift;;14
+Zeitleiste;Finanzierungsausschluss;23.01.2024;"Urteil 2 BvB 1/19; Ausschluss für sechs Jahre";;14
+Zeitleiste;Bundesrat;10.12.2026;Drucksache 741/26;;16
+Zeitleiste;Bundesrat;18.12.2026;1071. Sitzung, TOP 64, Entschließung angenommen;;17, 18
+Zeitleiste;Arbeitsgruppe;01.11.2027;Frist für das Prüfergebnis laut Drucksache 741/26;;16
+Zeitleiste;Bundestag;2029;"Nächste reguläre Bundestagswahl nach der Vierjahresregel; kein Termin der Entschließung";Art. 39 Abs. 1 GG;62
