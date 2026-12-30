@@ -164,33 +164,226 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
 .metric .num{align-items:center}
 .work div p+p{margin-top:10px}
 @media (min-width:1024px){.lead{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+
+/* ===== Entwurf neuer Kopf (header-neu) ===== */
+:root{--ice:#BFD3EE;--anthrazit:#33373D;--nav-h:58px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#recherchen,#arbeitsweise,#steppatriehle{scroll-margin-top:calc(var(--nav-h) + 12px)}
+
+/* Zeitungskopf, mittig */
+.masthead{background:var(--navy);color:var(--white)}
+.mast-mitte{text-align:center;padding:22px 20px 22px}
+.mast-mitte .role{font-size:.86rem;letter-spacing:.2em;margin:0 0 8px}
+.mast-mitte h1{font-size:clamp(3rem,1.6rem + 6.4vw,6.2rem);font-weight:750;line-height:.98;letter-spacing:-.035em;margin:0 0 12px;padding:12px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mast-mitte .claim{font-size:clamp(1.3rem,1.1rem + .8vw,1.8rem);font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;color:var(--white)}
+.mast-mitte .intro{font-size:1.1rem;line-height:1.45;color:var(--grey);margin:0 auto;max-width:38em}
+.mast-medium{margin:16px 0 0}
+.medium-profil{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border:1.5px solid var(--ice);border-radius:6px;color:var(--white);font-size:1.05rem;font-weight:650;text-decoration:none;background:rgba(191,211,238,.08)}
+.medium-profil:hover{background:var(--ice);color:var(--navy)}
+.medium-profil svg{width:20px;height:20px}
+
+/* Kennzahlenleiste */
+.kennzahlen{background:var(--navy-deep);border-top:1px solid var(--line-soft)}
+.kz-liste{list-style:none;margin:0 auto;padding-top:0;padding-bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kz-liste li{display:flex;flex-direction:column;gap:4px;padding:12px 12px 12px 0;border-bottom:1px solid var(--line-soft)}
+.kz-liste li{border-bottom:0;padding:10px 10px 10px 0}
+.kz-liste li+li{padding-left:12px;border-left:1px solid var(--line-soft)}
+.kz-liste b{font-size:2rem;font-weight:750;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--white)}
+.kz-liste span{font-size:.95rem;line-height:1.3;color:var(--grey)}
+
+/* Mitlaufende Navigation */
+.hauptnav{position:sticky;top:0;z-index:15;background:var(--navy);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.nav-innen{display:flex;align-items:center;gap:12px;min-height:var(--nav-h)}
+.nav-marke{visibility:hidden;opacity:0;transition:opacity .15s ease;display:none;color:var(--white);font-weight:750;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.nav-liste{list-style:none;margin:0;padding:0;display:flex;width:100%;justify-content:space-between;gap:4px}
+.nav-liste a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px;color:var(--grey);font-size:1.02rem;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
+.nav-liste a:hover,.nav-liste a:focus-visible{color:var(--white);border-bottom-color:var(--ice)}
+.hauptnav.marke-sichtbar .nav-marke{visibility:visible;opacity:1}
+@media (max-width:699px){.nav-marke{display:none}.hauptnav.marke-sichtbar .nav-marke{display:inline-block}}
+.nav-liste a.nav-medium{color:var(--white);border:1.5px solid var(--ice);border-radius:6px;padding:4px 12px;min-height:38px;background:rgba(191,211,238,.10)}
+.nav-liste a.nav-medium:hover,.nav-liste a.nav-medium:focus-visible{background:var(--ice);color:var(--navy)}
+
+/* Suche und Filter */
+.lead-sec{padding-top:0}
+.werkzeuge{margin:0 0 20px;display:grid;gap:12px}
+.werkzeuge[hidden]{display:none}
+.suche label.sr-only{display:block;font-size:.86rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--body);margin:0 0 6px}
+.suche-zeile{display:flex;gap:10px}
+.suche input{flex:1;min-width:0;min-height:52px;padding:10px 16px;font:inherit;font-size:1.1rem;color:var(--ink);background:#fff;border:1.5px solid #8E9DB5;border-radius:6px}
+.suche input:focus{outline:3px solid var(--navy);outline-offset:2px}
+.suche-reset{min-height:52px;padding:8px 16px;font:inherit;font-size:1rem;font-weight:600;color:var(--navy);background:transparent;border:1.5px solid #8E9DB5;border-radius:6px;cursor:pointer}
+.suche-reset[hidden]{display:none}
+.filter{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:7px 15px;font:inherit;font-size:1rem;font-weight:600;color:var(--navy);background:#fff;border:1.5px solid #8E9DB5;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.treffer{margin:0;font-size:1rem;color:var(--body)}
+.treffer[hidden]{display:none}
+.keine-treffer{margin:0 0 20px;padding:18px 20px;background:#DFE5EC;border-left:4px solid var(--navy);font-size:1.1rem;color:var(--ink)}
+.keine-treffer[hidden]{display:none}
+[data-weg]{display:none!important}
+
+/* Karten: Titel trägt den Link, die ganze Karte bleibt klickbar */
+.lead,.card{position:relative}
+.card-link{color:inherit;text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;z-index:1}
+.card-link:focus-visible{outline:none}
+.card-link:focus-visible::after{outline:3px solid #8E9DB5;outline-offset:3px}
+.lead:hover,.card:hover{border-color:#8E9DB5}
+.medium-link{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:18px;min-height:46px;padding:9px 16px;border:1.5px solid var(--ice);border-radius:6px;color:#fff;font-size:1.02rem;font-weight:650;line-height:1.25;text-decoration:none;background:rgba(191,211,238,.10)}
+.medium-link:hover{background:var(--ice);color:var(--navy)}
+.medium-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.medium-link svg{width:18px;height:18px;flex:none}
+.lead .medium-link{justify-self:start;align-self:start}
+.medium-link{max-width:100%;white-space:nowrap}
+.lead .medium-link{margin:18px 22px 24px}
+.lead .lead-fuss{padding-bottom:0}
+.card .cta{align-self:flex-start}
+
+/* Farbwechsel nach sichtbarer Position (auch gefiltert) */
+.card[data-ton="navy"],.lead[data-ton="navy"]{--card:#0F1F3D;--rule:#0F1F3D;--rule-soft:#34486C;--body:#D5DCE6}
+.card[data-ton="anthrazit"],.lead[data-ton="anthrazit"]{--card:#33373D;--rule:#33373D;--rule-soft:#5A5F67;--body:#E1E3E6}
+
+.sr-block{margin-top:18px}
+.sr-block h2{margin:0;text-transform:none;letter-spacing:0;font-size:1.15rem}
+.sr-block a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.work a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+@media (max-width:699px){
+  .suche label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .werkzeuge{gap:10px;margin-bottom:14px}
+  .filter{gap:6px}
+  .chip{padding:6px 11px;font-size:.95rem;min-height:42px}
+  .treffer{min-height:0}
+  .medium-profil{width:100%;justify-content:center;white-space:nowrap}
+  .kennzahlen .wrap{padding-top:0}
+
+  .mast-mitte{padding:10px 20px 10px}
+  .mast-mitte .role{margin-bottom:6px}
+  .mast-mitte h1{padding:6px 0 7px;margin-bottom:7px;font-size:2.7rem}
+  .mast-mitte .claim{margin-bottom:4px}
+  .mast-medium{margin-top:8px}
+  .medium-profil{min-height:44px;padding:8px 16px}
+  .nav-liste{margin-left:auto;gap:14px}
+  .hauptnav.marke-sichtbar .nav-liste{margin-left:0}
+  .hauptnav.marke-sichtbar .nav-liste{gap:5px}
+  .hauptnav.marke-sichtbar .nav-liste a{font-size:.86rem;padding-left:2px;padding-right:2px}
+  .hauptnav.marke-sichtbar .nav-liste a.nav-medium{padding:4px 8px}
+  .hauptnav.marke-sichtbar .nav-marke{font-size:.98rem}
+  .nav-marke{white-space:nowrap}
+  .chip{padding:6px 10px}
+  .filter{gap:6px}
+  .hauptnav .wrap{padding-left:10px;padding-right:10px}
+  .hauptnav.marke-sichtbar .nav-liste a.nav-medium{padding:4px 7px}
+  .nav-liste a.nav-medium{padding:4px 10px}
+  .hauptnav{--nav-h:54px}
+  .lead-text{padding-top:18px}
+  .mast-mitte .intro{font-size:1.05rem}
+  .mast-medium{margin-top:12px}
+  .kz-liste b{font-size:1.7rem}
+  .kz-liste span{font-size:.86rem}
+  main{padding-top:14px}
+  .werkzeuge{margin-bottom:12px}
+}
+@media (min-width:700px){
+  .mast-mitte{padding:34px 36px 32px}
+  .nav-marke{display:inline-block;margin-right:auto}
+  .nav-liste{width:auto;gap:26px}
+  .werkzeuge{grid-template-columns:minmax(0,1fr)}
+  .suche{max-width:520px}
+  .treffer{grid-column:1/-1}
+  .kz-liste{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kz-liste li{flex-direction:column;padding:16px 18px;border-bottom:0;border-left:1px solid var(--line-soft)}
+  .kz-liste li:first-child{border-left:0;padding-left:0}
+  .lead .medium-link{margin:20px 36px 34px}
+}
+@media (min-width:1024px){
+  .mast-mitte{padding:40px 48px 38px}
+  .mast-mitte .intro{font-size:1.22rem}
+  .lead .lead-fuss{padding-bottom:0}
+  .lead .medium-link{margin:22px 48px 44px}
+}
+
+.nav-liste{align-items:center}
+.mast-mitte .intro{text-wrap:balance}
+.medium-profil{background:var(--white);color:var(--navy);border-color:var(--white)}
+@media (max-width:699px){
+  .hauptnav.marke-sichtbar .nav-marke{display:none}
+  .hauptnav .wrap{padding-left:16px;padding-right:16px}
+  .hauptnav.marke-sichtbar .nav-liste{gap:8px}
+  .hauptnav.marke-sichtbar .nav-liste a,.nav-liste a{font-size:1rem;padding-left:2px;padding-right:2px}
+  .hauptnav.marke-sichtbar .nav-liste a.nav-medium{padding:4px 10px}
+  .nav-liste{gap:8px}
+  .filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  .filter::-webkit-scrollbar{display:none}
+  .chip{flex:none;white-space:nowrap}
+}
+@media (min-width:700px){
+  .kz-liste li,.kz-liste li:first-child{align-items:center;text-align:center;padding:16px 18px}
+  .kz-liste b{font-size:2.3rem}
+  .kz-liste span{font-size:1.05rem}
+  .hauptnav:not(.marke-sichtbar) .nav-marke{display:none}
+  .hauptnav:not(.marke-sichtbar) .nav-liste{margin:0 auto;gap:36px}
+}
+@media (min-width:1100px){
+  .werkzeuge{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px}
+  .suche{max-width:none}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 
 <header class="masthead">
-  <div class="wrap">
-    <div class="mast-main">
-      <div class="mast-id">
-        <h1>Frank Steppat</h1>
-        <p class="role">Freier Journalist</p>
-      </div>
-      <div class="mast-claim">
-        <p class="claim">Eigene Recherchen und Faktenchecks</p>
-        <p class="intro">Hier lege ich offen, worauf meine Recherchen beruhen, damit Sie jede Angabe selbst nachprüfen können.</p>
-      </div>
-    </div>
+  <div class="wrap mast-mitte">
+    <p class="role">Freier Journalist</p>
+    <h1>Frank Steppat</h1>
+    <p class="claim">Eigene Recherchen und Faktenchecks</p>
+    <p class="intro">Hier lege ich offen, worauf meine Recherchen beruhen, damit Sie jede Angabe selbst nachprüfen können.</p>
+    <p class="mast-medium"><a class="medium-profil" href="https://medium.com/@frank.steppat">Ausführliche Artikel auf Medium lesen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></p>
+  </div>
+  <div class="kennzahlen">
+    <ul class="wrap kz-liste" aria-label="Die Recherchen auf dieser Seite in Zahlen">
+      <li><b data-kennzahl="0">6</b><span>Recherchen</span></li>
+      <li><b data-kennzahl="1">255</b><span>offengelegte Quellen</span></li>
+      <li><b data-kennzahl="2">76</b><span>geprüfte Aussagen von Lesch</span></li>
+    </ul>
   </div>
 </header>
 
+<nav class="hauptnav" aria-label="Hauptnavigation">
+  <div class="wrap nav-innen">
+    <a class="nav-marke" href="#oben" aria-hidden="true" tabindex="-1">Frank Steppat</a>
+    <ul class="nav-liste">
+      <li><a href="#recherchen">Recherchen</a></li>
+      <li><a href="#arbeitsweise">Arbeitsweise</a></li>
+      <li><a class="nav-medium" href="https://medium.com/@frank.steppat">Medium</a></li>
+      <li><a href="https://x.com/FrankSteppat">X</a></li>
+    </ul>
+  </div>
+</nav>
+
 <main id="inhalt">
+<span id="oben"></span>
  <div class="wrap inhalt-ende">
-  <section aria-label="Was Harald Lesch bei „Lanz + Precht“ behauptet hat">
-    <a class="lead" href="https://franksteppat.github.io/zdf-programmbeschwerde-276/">
+  <section class="lead-sec" id="recherchen" aria-label="Recherchen">
+  <div class="werkzeuge" id="werkzeuge" hidden>
+    <div class="suche">
+      <label for="suche-feld" class="sr-only">Recherchen durchsuchen</label>
+      <div class="suche-zeile">
+        <input type="search" id="suche-feld" placeholder="Stichwort, zum Beispiel Schulden" aria-label="Recherchen durchsuchen" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="suche-reset" class="suche-reset" hidden>Zurücksetzen</button>
+      </div>
+    </div>
+    <div class="filter" role="group" aria-label="Nach Thema filtern">
+      <button type="button" class="chip" data-filter="" aria-pressed="true">Alle</button>
+    </div>
+    <p class="treffer" id="treffer" role="status" aria-live="polite" hidden></p>
+  </div>
+  <p class="keine-treffer" id="keine-treffer" hidden>Zu dieser Auswahl gibt es keine Recherche. Bitte ändern Sie das Stichwort oder wählen Sie eine andere Rubrik.</p>
+    <article class="lead" data-thema="medien" data-rubrik="Faktencheck" data-suche="Harald Lesch Lanz Precht ZDF Programmbeschwerde Fernsehrat Faktencheck Sendung Podcast">
       <div class="lead-text">
         <p class="rubrik">Faktencheck</p>
-        <h2>Was Harald Lesch bei „Lanz + Precht“ behauptet hat</h2>
+        <h2><a class="card-link" href="https://franksteppat.github.io/zdf-programmbeschwerde-276/">Was Harald Lesch bei „Lanz + Precht“ behauptet hat</a></h2>
         <p class="desc">Ich habe die Aussagen des Astrophysikers in Folge 276 des ZDF-Podcasts einzeln überprüft. Die Dokumentation enthält meine Programmbeschwerde an den ZDF-Fernsehrat.</p>
       </div>
       <div class="lead-grafik">
@@ -213,7 +406,8 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
         <p class="g-note">Belegt mit 99 Quellen, vollständig einsehbar</p>
       </div>
       <div class="lead-fuss"><span class="cta">Dokumentation lesen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></div>
-    </a>
+     <a class="medium-link" href="https://medium.com/@frank.steppat/56-minuten-harald-lesch-96ed5c501b59">Artikel auf Medium lesen<span class="sr-only">: Was Harald Lesch bei „Lanz + Precht“ behauptet hat</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </article>
   </section>
 
   <section class="more-sec" aria-labelledby="weitere">
@@ -221,60 +415,73 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
       <h2 class="sec-label" id="weitere">Weitere Recherchen</h2>
     </div>
     <div class="grid">
-      <a class="card" href="https://franksteppat.github.io/co2-jahresrechner-2026/">
+      <article class="card" data-thema="wirtschaft" data-rubrik="Rechner" data-suche="CO2 Kohlendioxid Jahresrechner Klima Bilanz Umweltbundesamt Emissionen">
         <p class="rubrik">Rechner</p>
-        <h3>CO₂-Jahresrechner 2026</h3>
+        <h3><a class="card-link" href="https://franksteppat.github.io/co2-jahresrechner-2026/">CO₂-Jahresrechner 2026</a></h3>
         <p class="desc">Wie viel Kohlendioxid hat Ihr Leben in diesem Jahr verursacht? Der Rechner ermittelt Ihre persönliche Bilanz nach den Maßstäben des Umweltbundesamtes.</p>
         <div class="metric">
           <div class="num"><b>32</b><span>Quellen liegen der Berechnung zugrunde</span></div>
           <span class="cta">Eigene Bilanz berechnen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </div>
-      </a>
-      <a class="card" href="https://franksteppat.github.io/organspende/">
+      </article>
+      <article class="card" data-thema="gesundheit" data-rubrik="Datenrecherche" data-suche="Organspende Abgeordneter Abstimmung Bundestag Widerspruchslösung Namenssuche">
         <p class="rubrik">Datenrecherche</p>
-        <h3>Organspende: Wie Ihr Abgeordneter gestimmt hat</h3>
+        <h3><a class="card-link" href="https://franksteppat.github.io/organspende/">Organspende: Wie Ihr Abgeordneter gestimmt hat</a></h3>
         <p class="desc">Der Bundestag hat am 9. Dezember 2026 die Widerspruchslösung beschlossen. Die Namenssuche zeigt das Votum jedes einzelnen Abgeordneten.</p>
         <div class="metric">
           <div class="num"><b>354</b><span>Ja-Stimmen standen 212 Nein-Stimmen gegenüber</span></div>
           <span class="cta">Abgeordneten suchen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </div>
-      </a>
-      <a class="card" href="https://franksteppat.github.io/schulden-staat-industrie-2026/">
+
+      <a class="medium-link" href="https://medium.com/@frank.steppat/hirntote-sind-sterbende-keine-toten-e232d2d24fff">Artikel auf Medium lesen<span class="sr-only">: Organspende: Wie Ihr Abgeordneter gestimmt hat</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </article>
+      <article class="card" data-thema="wirtschaft" data-rubrik="Datenblatt" data-suche="Schulden Staat Industrie Zinsen Kredite Neuverschuldung Sondervermögen Insolvenzen">
         <p class="rubrik">Datenblatt</p>
-        <h3>Schulden, Staat und Industrie in Zahlen</h3>
+        <h3><a class="card-link" href="https://franksteppat.github.io/schulden-staat-industrie-2026/">Schulden, Staat und Industrie in Zahlen</a></h3>
         <p class="desc">Wie hoch Bund, Länder und Gemeinden verschuldet sind und was sie an Zinsen zahlen. Das Datenblatt trennt geplante Kredite von tatsächlich aufgenommenen Schulden.</p>
         <div class="metric">
           <div class="num"><b>2.807</b><span>Milliarden Euro öffentliche Schulden Ende September 2026</span></div>
           <span class="cta">Datenblatt öffnen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </div>
-      </a>
-      <a class="card" href="https://franksteppat.github.io/parteiverbot-und-mandat/">
+      </article>
+      <article class="card" data-thema="politik" data-rubrik="Rechtsdossier" data-suche="Parteiverbot Mandat Recht Bundesrat AfD Bundesverfassungsgericht Landtag Kommune Wahl">
         <p class="rubrik">Rechtsdossier</p>
-        <h3>Parteiverbot und Mandat: Was das Recht sagt</h3>
+        <h3><a class="card-link" href="https://franksteppat.github.io/parteiverbot-und-mandat/">Parteiverbot und Mandat: Was das Recht sagt</a></h3>
         <p class="desc">Über ein Parteiverbot entscheidet allein das Bundesverfassungsgericht. Die Seite zeigt das Verfahren, die Folgen für Mandate in Bund, Landtagen und Kommunen und die Abstimmung des Bundesrats vom 18. Dezember 2026.</p>
         <div class="metric">
           <div class="num"><b>50</b><span>von 69 Stimmen im Bundesrat für die Entschließung vom 18. Dezember 2026</span></div>
           <span class="cta">Zum Rechtsdossier <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </div>
-      </a>
-      <a class="card" href="https://franksteppat.github.io/gewebespende/">
+
+      <a class="medium-link" href="https://medium.com/@frank.steppat/zwischenruf-cffb4d3c6e12">Artikel auf Medium lesen<span class="sr-only">: Parteiverbot und Mandat: Was das Recht sagt</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </article>
+      <article class="card" data-thema="gesundheit" data-rubrik="Datenseite" data-suche="Gewebespende Gewebe Organspende Präparate Arzneimittel Paul-Ehrlich-Institut DGFG Transplantationsgesetz Widerspruchsregelung Hirntod">
         <p class="rubrik">Datenseite</p>
-        <h3>Gewebespende: Zahlen, Präparate und Rechtslage</h3>
-        <p class="desc">Die Seite zeigt, wie viele Menschen 2025 bei der DGFG Gewebe gespendet haben und welche Gewebezubereitungen das Paul-Ehrlich-Institut führt. Sie erklärt außerdem, was die beschlossene Widerspruchsregelung für Gewebe bedeutet, und ergänzt den Abgeordnetencheck zur Organspende.</p>
+        <h3><a class="card-link" href="https://franksteppat.github.io/gewebespende/">Gewebespende: Zahlen, Präparate und Rechtslage</a></h3>
+        <p class="desc">Die Seite zeigt, wie viele Menschen 2025 bei der Deutschen Gesellschaft für Gewebetransplantation (DGFG) Gewebe gespendet haben und welche Gewebezubereitungen das Paul-Ehrlich-Institut führt. Sie erklärt außerdem, was die beschlossene Widerspruchsregelung für Gewebe bedeutet, und ergänzt den Abgeordnetencheck zur Organspende.</p>
         <div class="metric">
           <div class="num"><b>4.201</b><span>Menschen spendeten 2025 bei der DGFG Gewebe</span></div>
           <span class="cta">Zur Datenseite <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </div>
-      </a>
+
+      <a class="medium-link" href="https://medium.com/@frank.steppat/aus-mensch-wird-arzneimittel-028b803d6aa9">Artikel auf Medium lesen<span class="sr-only">: Gewebespende: Zahlen, Präparate und Rechtslage</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </article>
     </div>
   </section>
 
-  <aside class="work" aria-label="Arbeitsweise">
+  <aside class="work" id="arbeitsweise" aria-label="Arbeitsweise">
     <p class="sec-label">Arbeitsweise</p>
     <div>
     <p><strong>Daten und Zahlen belege ich mit Primärquellen.</strong> Dazu zählen Gesetze, Gerichtsentscheidungen, Parlamentsdokumente, amtliche Statistiken und wissenschaftliche Originalstudien. Eigene Berechnungen und Auswertungen kennzeichne ich als solche und lege den Rechenweg offen.</p>
     <p>Für die Einordnung in meinen Texten ziehe ich mit Bedacht auch Sekundärquellen heran, etwa Berichte anderer Medien, und weise sie als solche aus. Die Quellen finden Sie bei der jeweiligen Recherche. Hinweise auf mögliche Fehler prüfe ich und berichtige bestätigte Fehler.</p>
     <p>Diese Website erhebt keine Daten über ihre Besucher.</p>
+    </div>
+  </aside>
+
+  <aside class="work sr-block" id="steppatriehle" aria-labelledby="sr-titel">
+    <h2 class="sec-label" id="sr-titel">#SteppatRiehle</h2>
+    <div>
+    <p>Mit <a href="https://x.com/riehle_dennis">Dennis Riehle</a> verbindet mich die Freude daran, ein gemeinsames Thema leidenschaftlich aus unterschiedlichen Perspektiven zu betrachten. Wir tun das auf X unter unserem gemeinsamen Hashtag <a href="https://x.com/hashtag/SteppatRiehle">#SteppatRiehle</a> und ergänzen uns dabei, weil jeder von uns etwas sieht, das dem anderen entgangen wäre. Unsere Freundschaft trübt den klaren Blick auf die Sache nicht, und ich bin dankbar, mit Dennis zusammenarbeiten zu dürfen. Wir sind echte Freunde, die sich auch dann schätzen, wenn sie in der Sache nicht einer Meinung sind. Gerade deshalb kann ich ihm offen widersprechen und weiß, dass er es mit mir genauso hält. Jeder schreibt seine Beiträge selbst, und die Recherchen auf dieser Seite stammen von mir.</p>
     </div>
   </aside>
  </div>
@@ -307,5 +514,90 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
   <p class="colophon">Frank Steppat · Freier Journalist</p>
  </div>
 </footer>
+<script>
+(function(){
+  var werkzeuge = document.getElementById('werkzeuge');
+  var feld = document.getElementById('suche-feld');
+  var reset = document.getElementById('suche-reset');
+  var filterBox = document.querySelector('.filter');
+  var treffer = document.getElementById('treffer');
+  var keine = document.getElementById('keine-treffer');
+  var karten = Array.prototype.slice.call(document.querySelectorAll('[data-rubrik]'));
+  var weitere = document.querySelector('.more-sec');
+  var rubrik = '';
+
+  function norm(t){
+    return (t || '').toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue')
+      .replace(/₂/g,'2').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  }
+  karten.forEach(function(k){ k._text = norm(k.textContent + ' ' + (k.getAttribute('data-suche') || '') + ' ' + k.getAttribute('data-rubrik')); });
+
+  // Themenfilter
+  [['politik', 'Politik und Recht'], ['wirtschaft', 'Wirtschaft und Energie'], ['gesundheit', 'Gesundheit'], ['medien', 'Medien']].forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.setAttribute('data-filter', t[0]); b.setAttribute('aria-pressed', 'false'); b.textContent = t[1];
+    filterBox.appendChild(b);
+  });
+
+  function faerben(){
+    var i = 0;
+    karten.forEach(function(k){
+      if (k.hasAttribute('data-weg')) { k.removeAttribute('data-ton'); return; }
+      k.setAttribute('data-ton', i % 2 === 0 ? 'navy' : 'anthrazit');
+      i++;
+    });
+  }
+
+  function anwenden(){
+    var woerter = norm(feld.value).split(/\s+/).filter(Boolean);
+    var n = 0, weitereSichtbar = 0;
+    karten.forEach(function(k){
+      var ok = (!rubrik || k.getAttribute('data-thema') === rubrik) && woerter.every(function(w){ return k._text.indexOf(w) >= 0; });
+      if (ok) { k.removeAttribute('data-weg'); n++; if (weitere.contains(k)) weitereSichtbar++; }
+      else { k.setAttribute('data-weg', ''); }
+    });
+    if (weitereSichtbar === 0) weitere.setAttribute('data-weg', ''); else weitere.removeAttribute('data-weg');
+    faerben();
+    var aktiv = woerter.length > 0 || rubrik;
+    reset.hidden = !aktiv;
+    keine.hidden = n !== 0;
+    treffer.hidden = !aktiv;
+    if (!aktiv) treffer.textContent = '';
+    else if (n === 0) treffer.textContent = 'Keine Treffer';
+    else treffer.textContent = n === 1 ? '1 Recherche gefunden' : n + ' Recherchen gefunden';
+  }
+
+  filterBox.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    rubrik = b.getAttribute('data-filter');
+    Array.prototype.forEach.call(filterBox.querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+    anwenden();
+  });
+  feld.addEventListener('input', anwenden);
+  feld.addEventListener('search', anwenden);
+  reset.addEventListener('click', function(){
+    feld.value = ''; rubrik = '';
+    Array.prototype.forEach.call(filterBox.querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-filter') === '' ? 'true' : 'false'); });
+    anwenden(); feld.focus();
+  });
+
+  werkzeuge.hidden = false;
+  anwenden();
+
+  // Name in der Leiste erst zeigen, wenn der große Name aus dem Bild ist
+  var nav = document.querySelector('.hauptnav');
+  var h1 = document.querySelector('.mast-mitte h1');
+  var marke = nav.querySelector('.nav-marke');
+  function navStand(){
+    var weg = h1.getBoundingClientRect().bottom <= 0;
+    nav.classList.toggle('marke-sichtbar', weg);
+    if (weg) { marke.removeAttribute('aria-hidden'); marke.removeAttribute('tabindex'); }
+    else { marke.setAttribute('aria-hidden', 'true'); marke.setAttribute('tabindex', '-1'); }
+  }
+  window.addEventListener('scroll', navStand, {passive: true});
+  window.addEventListener('resize', navStand);
+  navStand();
+})();
+</script>
 </body>
 </html>
