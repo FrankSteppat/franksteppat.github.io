@@ -343,6 +343,25 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
 }
 @media (min-width:700px) and (max-width:1199px){.wz-linien{height:54px;opacity:.45}.mast-mitte{padding-top:64px}}
 /* WZ-HEADER:ENDE */
+
+/* Datum in der Rubrikzeile */
+.rubrik .datum{font-weight:550;letter-spacing:.06em;opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rubrik .datum::before{content:"·";margin-right:10px;opacity:.7}
+.kz-liste b.kz-stand{font-size:1.3rem;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+@media (min-width:700px){.kz-liste b.kz-stand{font-size:1.8rem;line-height:1.28}}
+
+/* Lead: Vergleich zweier Anteile */
+.vgl{display:grid;gap:14px;margin:4px 0 0}
+.vgl-zeile{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr) auto;align-items:center;gap:14px;color:var(--grey);font-size:1.08rem}
+.vgl-spur{display:block;height:22px;background:rgba(255,255,255,.07)}
+.vgl-balken{display:block;height:100%;background:#8E9DB5}
+.vgl-zeile:first-child .vgl-balken{background:#FFFFFF}
+.vgl-zeile b{color:var(--white);font-weight:700;font-size:1.28rem;font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
+.g-big b.g-prozent{white-space:nowrap}
+.lead-links{display:flex;flex-wrap:wrap;gap:12px;margin:18px 22px 24px}
+.lead .lead-links .medium-link{margin:0}
+@media (min-width:700px){.lead-links{margin:20px 36px 34px}}
+@media (min-width:1024px){.lead-links{margin:22px 48px 44px}}
 </style>
 </head>
 <body>
@@ -364,7 +383,7 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
     <ul class="wrap kz-liste" aria-label="Die Recherchen auf dieser Seite in Zahlen">
       <li><b data-kennzahl="0">7</b><span>Recherchen</span></li>
       <li><b data-kennzahl="1">279</b><span>offengelegte Quellen</span></li>
-      <li><b data-kennzahl="2">76</b><span>geprüfte Aussagen von Lesch</span></li>
+      <li><b class="kz-stand" data-kennzahl="2"><time datetime="2026-12-31">31.12.2026</time></b><span>Stand der jüngsten Recherche</span></li>
     </ul>
   </div>
 </header>
@@ -384,6 +403,14 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
 <main id="inhalt">
 <span id="oben"></span>
  <div class="wrap inhalt-ende">
+  <!--
+    Reihenfolge der Recherchen: tagesaktuell, die jüngste zuerst, die älteste zuletzt.
+    Die jüngste Recherche steht im großen Lead-Platz (article.lead), die übrigen folgen als Karten (article.card)
+    nach Veröffentlichungsdatum absteigend. Jede Recherche trägt ihr Datum sichtbar in der Rubrikzeile und als data-datum.
+    Eine neue Recherche kommt in den Lead-Platz, der bisherige Lead wird als erste Karte darunter eingeordnet.
+    Das Skript am Seitenende sortiert die Karten zusätzlich nach data-datum absteigend.
+    Der Farbwechsel Nachtblau und Anthrazit wird vom Skript nach der sichtbaren Position gesetzt.
+  -->
   <section class="lead-sec" id="recherchen" aria-label="Recherchen">
   <div class="werkzeuge" id="werkzeuge" hidden>
     <div class="suche">
@@ -399,33 +426,22 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
     <p class="treffer" id="treffer" role="status" aria-live="polite" hidden></p>
   </div>
   <p class="keine-treffer" id="keine-treffer" hidden>Zu dieser Auswahl gibt es keine Recherche. Bitte ändern Sie das Stichwort oder wählen Sie eine andere Rubrik.</p>
-    <article class="lead" data-thema="medien" data-rubrik="Faktencheck" data-suche="Harald Lesch Lanz Precht ZDF Programmbeschwerde Fernsehrat Faktencheck Sendung Podcast">
+    <article class="lead" data-datum="2026-12-31" data-thema="wirtschaft" data-rubrik="Analyse" data-suche="E-Mobilität E-Auto Elektroauto Laden Ladesäule Mieter Stellplatz Mehrfamilienhaus Wallbox Schnelllader Tesla Ionity Video">
       <div class="lead-text">
-        <p class="rubrik">Faktencheck</p>
-        <h2><a class="card-link" href="https://franksteppat.github.io/zdf-programmbeschwerde-276/">Was Harald Lesch bei „Lanz + Precht“ behauptet hat</a></h2>
-        <p class="desc">Ich habe die Aussagen des Astrophysikers in Folge 276 des ZDF-Podcasts einzeln überprüft. Die Dokumentation enthält meine Programmbeschwerde an den ZDF-Fernsehrat.</p>
+        <p class="rubrik">Analyse <time class="datum" datetime="2026-12-31">31.12.2026</time></p>
+        <h2><a class="card-link" href="https://franksteppat.github.io/e-mobilitaet/">Die E-Mobilität in Deutschland hakt beim Laden zu Hause</a></h2>
+        <p class="desc">Für fast 15 Millionen Wohnungen in Mehrfamilienhäusern gibt es keinen eigenen Stellplatz, und wer deshalb an der öffentlichen Säule lädt, zahlt für seinen Strom rund 40 Prozent mehr.</p>
       </div>
       <div class="lead-grafik">
-        <p class="g-kicker">Bilanz der Prüfung</p>
-        <p class="g-big"><b>76</b><span>überprüfte Aussagen aus 56 Minuten Sendung</span></p>
-        <div class="befund" role="img" aria-label="Ergebnis des Faktenchecks zu 76 Aussagen: 47 korrekt (61,8 Prozent), 22 fachlich ungenau (28,9 Prozent), 4 nachweislich falsch (5,3 Prozent), 3 unbelegt oder pauschal (3,9 Prozent).">
-          <div class="balken" aria-hidden="true">
-            <span style="flex:47;background:#FFFFFF"></span>
-            <span style="flex:22;background:#8E9DB5"></span>
-            <span style="flex:4;background:#5E7090"></span>
-            <span style="flex:3;background:#3C5077;box-shadow:inset 0 0 0 1px #8E9DB5"></span>
-          </div>
-          <ul class="legende" aria-hidden="true">
-            <li><i style="background:#FFFFFF"></i><b>47</b><span>Korrekt</span><em>61,8 %</em></li>
-            <li><i style="background:#8E9DB5"></i><b>22</b><span>Fachlich ungenau</span><em>28,9 %</em></li>
-            <li><i style="background:#5E7090"></i><b>4</b><span>Nachweislich falsch</span><em>5,3 %</em></li>
-            <li><i style="background:#3C5077;box-shadow:inset 0 0 0 1px #8E9DB5"></i><b>3</b><span>Unbelegt oder pauschal</span><em>3,9 %</em></li>
-          </ul>
+        <p class="g-kicker">E-Auto nach Wohnform</p>
+        <p class="g-big"><b class="g-prozent">4 %</b><span>der Wohnungsmieter besitzen ein E-Auto oder einen Plug-in-Hybrid</span></p>
+        <div class="befund vgl" role="img" aria-label="Ein E-Auto oder einen Plug-in-Hybrid besitzen 4 Prozent der Wohnungsmieter und 19 Prozent der Hausbesitzer.">
+          <div class="vgl-zeile" aria-hidden="true"><span class="vgl-name">Wohnungsmieter</span><span class="vgl-spur"><span class="vgl-balken" style="width:21.1%"></span></span><b>4 %</b></div>
+          <div class="vgl-zeile" aria-hidden="true"><span class="vgl-name">Hausbesitzer</span><span class="vgl-spur"><span class="vgl-balken" style="width:100%"></span></span><b>19 %</b></div>
         </div>
-        <p class="g-note">Belegt mit 99 Quellen, vollständig einsehbar</p>
       </div>
-      <div class="lead-fuss"><span class="cta">Dokumentation lesen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></div>
-     <a class="medium-link" href="https://medium.com/@frank.steppat/56-minuten-harald-lesch-96ed5c501b59">Artikel auf Medium lesen<span class="sr-only">: Was Harald Lesch bei „Lanz + Precht“ behauptet hat</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      <div class="lead-fuss"><span class="cta">Zur Analyse <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></div>
+     <div class="lead-links"><a class="medium-link" href="https://medium.com/@frank.steppat/analyse-e1796042a48c">Artikel auf Medium lesen<span class="sr-only">: Die E-Mobilität in Deutschland hakt beim Laden zu Hause</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a> <a class="medium-link" href="https://x.com/FrankSteppat">Zum Beitrag auf X<span class="sr-only">: Die E-Mobilität in Deutschland hakt beim Laden zu Hause</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
       </article>
   </section>
 
@@ -434,8 +450,8 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
       <h2 class="sec-label" id="weitere">Weitere Recherchen</h2>
     </div>
     <div class="grid">
-      <article class="card" data-thema="wirtschaft" data-rubrik="Rechner" data-suche="CO2 Kohlendioxid Jahresrechner Klima Bilanz Umweltbundesamt Emissionen">
-        <p class="rubrik">Rechner</p>
+      <article class="card" data-datum="2026-12-27" data-thema="wirtschaft" data-rubrik="Rechner" data-suche="CO2 Kohlendioxid Jahresrechner Klima Bilanz Umweltbundesamt Emissionen">
+        <p class="rubrik">Rechner <time class="datum" datetime="2026-12-27">27.12.2026</time></p>
         <h3><a class="card-link" href="https://franksteppat.github.io/co2-jahresrechner-2026/">CO₂-Jahresrechner 2026</a></h3>
         <p class="desc">Wie viel Kohlendioxid hat Ihr Leben in diesem Jahr verursacht? Der Rechner ermittelt Ihre persönliche Bilanz nach den Maßstäben des Umweltbundesamtes.</p>
         <div class="metric">
@@ -443,28 +459,19 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
           <span class="cta">Eigene Bilanz berechnen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </div>
       </article>
-      <article class="card" data-thema="gesundheit" data-rubrik="Datenrecherche" data-suche="Organspende Abgeordneter Abstimmung Bundestag Widerspruchslösung Namenssuche">
-        <p class="rubrik">Datenrecherche</p>
-        <h3><a class="card-link" href="https://franksteppat.github.io/organspende/">Organspende: Wie Ihr Abgeordneter gestimmt hat</a></h3>
-        <p class="desc">Der Bundestag hat am 9. Dezember 2026 die Widerspruchslösung beschlossen. Die Namenssuche zeigt das Votum jedes einzelnen Abgeordneten.</p>
+      <article class="card" data-datum="2026-12-23" data-thema="medien" data-rubrik="Faktencheck" data-suche="Harald Lesch Lanz Precht ZDF Programmbeschwerde Fernsehrat Faktencheck Sendung Podcast">
+        <p class="rubrik">Faktencheck <time class="datum" datetime="2026-12-23">23.12.2026</time></p>
+        <h3><a class="card-link" href="https://franksteppat.github.io/zdf-programmbeschwerde-276/">Was Harald Lesch bei „Lanz + Precht“ behauptet hat</a></h3>
+        <p class="desc">Ich habe die Aussagen des Astrophysikers in Folge 276 des ZDF-Podcasts einzeln überprüft. Die Dokumentation enthält meine Programmbeschwerde an den ZDF-Fernsehrat.</p>
         <div class="metric">
-          <div class="num"><b>354</b><span>Ja-Stimmen standen 212 Nein-Stimmen gegenüber</span></div>
-          <span class="cta">Abgeordneten suchen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+          <div class="num"><b>76</b><span>Aussagen aus 56 Minuten Sendung habe ich überprüft</span></div>
+          <span class="cta">Dokumentation lesen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </div>
 
-      <a class="medium-link" href="https://medium.com/@frank.steppat/hirntote-sind-sterbende-keine-toten-e232d2d24fff">Artikel auf Medium lesen<span class="sr-only">: Organspende: Wie Ihr Abgeordneter gestimmt hat</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      <a class="medium-link" href="https://medium.com/@frank.steppat/56-minuten-harald-lesch-96ed5c501b59">Artikel auf Medium lesen<span class="sr-only">: Was Harald Lesch bei „Lanz + Precht“ behauptet hat</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
       </article>
-      <article class="card" data-thema="wirtschaft" data-rubrik="Datenblatt" data-suche="Schulden Staat Industrie Zinsen Kredite Neuverschuldung Sondervermögen Insolvenzen">
-        <p class="rubrik">Datenblatt</p>
-        <h3><a class="card-link" href="https://franksteppat.github.io/schulden-staat-industrie-2026/">Schulden, Staat und Industrie in Zahlen</a></h3>
-        <p class="desc">Wie hoch Bund, Länder und Gemeinden verschuldet sind und was sie an Zinsen zahlen. Das Datenblatt trennt geplante Kredite von tatsächlich aufgenommenen Schulden.</p>
-        <div class="metric">
-          <div class="num"><b>2.807</b><span>Milliarden Euro öffentliche Schulden Ende September 2026</span></div>
-          <span class="cta">Datenblatt öffnen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
-        </div>
-      </article>
-      <article class="card" data-thema="politik" data-rubrik="Rechtsdossier" data-suche="Parteiverbot Mandat Recht Bundesrat AfD Bundesverfassungsgericht Landtag Kommune Wahl">
-        <p class="rubrik">Rechtsdossier</p>
+      <article class="card" data-datum="2026-12-18" data-thema="politik" data-rubrik="Rechtsdossier" data-suche="Parteiverbot Mandat Recht Bundesrat AfD Bundesverfassungsgericht Landtag Kommune Wahl">
+        <p class="rubrik">Rechtsdossier <time class="datum" datetime="2026-12-18">18.12.2026</time></p>
         <h3><a class="card-link" href="https://franksteppat.github.io/parteiverbot-und-mandat/">Parteiverbot und Mandat: Was das Recht sagt</a></h3>
         <p class="desc">Über ein Parteiverbot entscheidet allein das Bundesverfassungsgericht. Die Seite zeigt das Verfahren, die Folgen für Mandate in Bund, Landtagen und Kommunen und die Abstimmung des Bundesrats vom 18. Dezember 2026.</p>
         <div class="metric">
@@ -474,8 +481,8 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
 
       <a class="medium-link" href="https://medium.com/@frank.steppat/zwischenruf-cffb4d3c6e12">Artikel auf Medium lesen<span class="sr-only">: Parteiverbot und Mandat: Was das Recht sagt</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
       </article>
-      <article class="card" data-thema="gesundheit" data-rubrik="Datenseite" data-suche="Gewebespende Gewebe Organspende Präparate Arzneimittel Paul-Ehrlich-Institut DGFG Transplantationsgesetz Widerspruchsregelung Hirntod">
-        <p class="rubrik">Datenseite</p>
+      <article class="card" data-datum="2026-12-10" data-thema="gesundheit" data-rubrik="Datenseite" data-suche="Gewebespende Gewebe Organspende Präparate Arzneimittel Paul-Ehrlich-Institut DGFG Transplantationsgesetz Widerspruchsregelung Hirntod">
+        <p class="rubrik">Datenseite <time class="datum" datetime="2026-12-10">10.12.2026</time></p>
         <h3><a class="card-link" href="https://franksteppat.github.io/gewebespende/">Gewebespende: Zahlen, Präparate und Rechtslage</a></h3>
         <p class="desc">Die Seite zeigt, wie viele Menschen 2025 bei der Deutschen Gesellschaft für Gewebetransplantation (DGFG) Gewebe gespendet haben und welche Gewebezubereitungen das Paul-Ehrlich-Institut führt. Sie erklärt außerdem, was die beschlossene Widerspruchsregelung für Gewebe bedeutet, und ergänzt den Abgeordnetencheck zur Organspende.</p>
         <div class="metric">
@@ -485,16 +492,25 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
 
       <a class="medium-link" href="https://medium.com/@frank.steppat/aus-mensch-wird-arzneimittel-028b803d6aa9">Artikel auf Medium lesen<span class="sr-only">: Gewebespende: Zahlen, Präparate und Rechtslage</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
       </article>
-      <article class="card" data-thema="wirtschaft" data-rubrik="Analyse" data-suche="E-Mobilität E-Auto Elektroauto Laden Ladesäule Mieter Stellplatz Mehrfamilienhaus Wallbox Schnelllader Tesla Ionity Video">
-        <p class="rubrik">Analyse</p>
-        <h3><a class="card-link" href="https://franksteppat.github.io/e-mobilitaet/">Die E-Mobilität in Deutschland hakt beim Laden zu Hause</a></h3>
-        <p class="desc">Für fast 15 Millionen Wohnungen in Mehrfamilienhäusern gibt es keinen eigenen Stellplatz, und wer deshalb an der öffentlichen Säule lädt, zahlt für seinen Strom rund 40 Prozent mehr.</p>
+      <article class="card" data-datum="2026-12-09" data-thema="gesundheit" data-rubrik="Datenrecherche" data-suche="Organspende Abgeordneter Abstimmung Bundestag Widerspruchslösung Namenssuche">
+        <p class="rubrik">Datenrecherche <time class="datum" datetime="2026-12-09">09.12.2026</time></p>
+        <h3><a class="card-link" href="https://franksteppat.github.io/organspende/">Organspende: Wie Ihr Abgeordneter gestimmt hat</a></h3>
+        <p class="desc">Der Bundestag hat am 9. Dezember 2026 die Widerspruchslösung beschlossen. Die Namenssuche zeigt das Votum jedes einzelnen Abgeordneten.</p>
         <div class="metric">
-          <div class="num"><b style="white-space:nowrap">4 %</b><span>der Wohnungsmieter besitzen ein E-Auto oder einen Plug-in-Hybrid, bei Hausbesitzern sind es 19 Prozent</span></div>
-          <span class="cta">Zur Analyse <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+          <div class="num"><b>354</b><span>Ja-Stimmen standen 212 Nein-Stimmen gegenüber</span></div>
+          <span class="cta">Abgeordneten suchen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </div>
 
-      <a class="medium-link" href="https://medium.com/@frank.steppat/analyse-e1796042a48c">Artikel auf Medium lesen<span class="sr-only">: Die E-Mobilität in Deutschland hakt beim Laden zu Hause</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      <a class="medium-link" href="https://medium.com/@frank.steppat/hirntote-sind-sterbende-keine-toten-e232d2d24fff">Artikel auf Medium lesen<span class="sr-only">: Organspende: Wie Ihr Abgeordneter gestimmt hat</span> <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </article>
+      <article class="card" data-datum="2026-09-24" data-thema="wirtschaft" data-rubrik="Datenblatt" data-suche="Schulden Staat Industrie Zinsen Kredite Neuverschuldung Sondervermögen Insolvenzen">
+        <p class="rubrik">Datenblatt <time class="datum" datetime="2026-09-24">24.09.2026</time></p>
+        <h3><a class="card-link" href="https://franksteppat.github.io/schulden-staat-industrie-2026/">Schulden, Staat und Industrie in Zahlen</a></h3>
+        <p class="desc">Wie hoch Bund, Länder und Gemeinden verschuldet sind und was sie an Zinsen zahlen. Das Datenblatt trennt geplante Kredite von tatsächlich aufgenommenen Schulden.</p>
+        <div class="metric">
+          <div class="num"><b>2.807</b><span>Milliarden Euro öffentliche Schulden Ende September 2026</span></div>
+          <span class="cta">Datenblatt öffnen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </div>
       </article>
     </div>
   </section>
@@ -546,6 +562,16 @@ footer{background:var(--navy);color:var(--grey);padding:26px 0 30px}
 </footer>
 <script>
 (function(){
+  // Karten nach Veröffentlichungsdatum absteigend ordnen, neueste zuerst
+  (function(){
+    var g = document.querySelector('.grid');
+    if (!g) return;
+    var cs = Array.prototype.slice.call(g.querySelectorAll('.card[data-datum]'));
+    cs.map(function(c, i){ return {c: c, i: i}; })
+      .sort(function(a, b){ var d = b.c.getAttribute('data-datum').localeCompare(a.c.getAttribute('data-datum')); return d !== 0 ? d : a.i - b.i; })
+      .forEach(function(o){ g.appendChild(o.c); });
+  })();
+
   var werkzeuge = document.getElementById('werkzeuge');
   var feld = document.getElementById('suche-feld');
   var reset = document.getElementById('suche-reset');
