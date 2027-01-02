@@ -1,0 +1,26 @@
+﻿Bereich;Merkmal;Stand oder Bezug;Wert;Quelle
+Mindestlohn;Mindestlohn je Stunde;seit 1. Januar 2027;14,60 €;5
+Mindestlohn;Mindestlohn je Stunde;Vorjahr;13,90 €;5
+Mindestlohn;Anstieg des Mindestlohns;2027 gegenüber Vorjahr;5,04 %;5
+Einkommensteuer;Grundfreibetrag nach geltendem Recht;bis auf Weiteres;12.348 €;12
+Einkommensteuer;Grundfreibetrag nach dem Gesetzentwurf 2027;BT-Drs. 21/8235;12.564 €;10
+Einkommensteuer;Arbeitnehmer-Pauschbetrag nach geltendem Recht;bis auf Weiteres;1.230 €;10
+Einkommensteuer;Arbeitnehmer-Pauschbetrag nach dem Gesetzentwurf 2027;BT-Drs. 21/8235;1.430 €;10
+Modellrechnung Vollzeit 40 h;Bruttolohn im Monat;13,90 €;2.409,33 €;eigene Modellrechnung
+Modellrechnung Vollzeit 40 h;Bruttolohn im Monat;14,60 €;2.530,67 €;eigene Modellrechnung
+Modellrechnung Vollzeit 40 h;Bruttolohn, Differenz im Monat;;+121,33 €;eigene Modellrechnung
+Modellrechnung Vollzeit 40 h;Lohnkosten des Betriebs insgesamt, Differenz im Monat;;+150,10 €;eigene Modellrechnung
+Modellrechnung Vollzeit 40 h;Sozialversicherung Betrieb und Beschäftigte, Differenz im Monat;;+52,41 €;eigene Modellrechnung
+Modellrechnung Vollzeit 40 h;Lohnsteuer nach Tarif 2026, Differenz im Monat;;+24,75 €;eigene Modellrechnung
+Modellrechnung Vollzeit 40 h;Umlagen U1 bis U3, Differenz im Monat;;+3,11 €;eigene Modellrechnung
+Modellrechnung Vollzeit 40 h;Nettolohn, Differenz im Monat;;+69,83 €;eigene Modellrechnung
+Modellrechnung Vollzeit 40 h;Netto-Plus, Anteil an den Mehrkosten;;46,5 %;eigene Modellrechnung
+Modellrechnung Vollzeit 40 h;Staat und Sozialversicherung, Differenz im Monat;;+77,16 €;eigene Modellrechnung
+Modellrechnung Vollzeit 40 h;Staat und Sozialversicherung, Anteil an den Mehrkosten;;51,4 %;eigene Modellrechnung
+Lohnsteuer Vollzeit 40 h;Lohnsteuer im Monat nach Tarif 2026;2.530,67 € brutto;193,58 €;13
+Lohnsteuer Vollzeit 40 h;Lohnsteuer im Monat nach Gesetzentwurf 2027;2.530,67 € brutto;185,83 €;10
+Lohnsteuer Vollzeit 40 h;Differenz im Monat;;7,75 €;eigene Modellrechnung
+Lohnsteuer Vollzeit 40 h;Differenz im Jahr;;93 €;eigene Modellrechnung
+Abgabenkeil;Belgien;2025, Alleinstehende ohne Kinder, 67 % des Durchschnittslohns;45,7 %;22
+Abgabenkeil;Deutschland;2025, Alleinstehende ohne Kinder, 67 % des Durchschnittslohns;45,5 %;22
+Abgabenkeil;OECD-Durchschnitt;2025, Alleinstehende ohne Kinder, 67 % des Durchschnittslohns;31,3 %;22
